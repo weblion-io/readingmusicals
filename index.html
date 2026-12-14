@@ -1,0 +1,1688 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="Your one-stop resource for everything from audition prep to performance day">
+        <meta name="keywords" content="HTML,CSS,XML,JavaScript">
+        <meta name="author" content="Web Lion, LLC">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Reading Elementary Theater presents Finding Nemo Jr.</title>
+        <link rel="icon" type="image/x-icon" href="/imgs/favicon.jpg">
+
+        <!-- CSS only -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+
+        <!-- FontAwesome -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.1/css/all.css" integrity="sha384-O8whS3fhG2OnA5Kas0Y9l3cfpmYjapjI0E4theH4iuMD+pLhbf6JI0jIMfYcK3yZ" crossorigin="anonymous">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;1,700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+
+         <!-- JavaScript Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+
+        <!-- Compressed jQuery -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-6463EYSCQ9"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-6463EYSCQ9');
+        </script>
+
+        <style>
+            /* Define color variables - Finding Nemo Jr. ocean palette */
+            :root {
+                --main-dark: #0b5c8f;        /* deep ocean */
+                --main-light: #f4fbff;       /* sea foam white */
+                --secondary-dark: #2b91cf;   /* poster ocean blue */
+                --secondary-light: #a9dcf3;  /* shallow water */
+                --accent: #e8590c;           /* clownfish orange */
+                --accent-hover: #c2410c;     /* deeper orange */
+                --accent-yellow: #f5c518;    /* coral yellow */
+            }
+
+            body { background: var(--main-light); }
+            #next, #pics-links { display: none; }
+            /* Hidden sections - remove an ID to show that section again */
+            #playbill-links, #audition-info, #cast-roles { display: none !important; }
+
+            /* Hide role audio section since auditions are over */
+            div.audition-music { display: block; }
+            /* Switch above to 'block' to display audio section */
+
+            body a { color: var(--main-dark); }
+            body a:hover { color: var(--accent); }
+            nav { z-index: 99; }
+            .navbar-toggler { border: 2px solid white; }
+            .navbar-dark .nav-link:hover,
+            .navbar-dark .nav-link:focus { color: var(--accent-yellow); }
+            .averia { font-family: 'Averia Serif Libre', cursive; }
+            .bg-custom { --bs-bg-opacity: 1; background-color: var(--main-dark) !important; }
+            .fixed { position: fixed; width: 100vw; top: 0; left: 0; }
+            #hero {
+                width: 100vw;
+                height: 100vh;
+                background-color: var(--secondary-dark);
+                background-image: url('/imgs/fnj-bkg.jpg');
+                background-size: cover;
+                background-position: center center;
+                background-repeat: no-repeat;
+            }
+            #hero img {
+                width: 95%;
+                max-width: 700px;
+            }
+            .op-0 { opacity: 0; display: block; width: 100%; }
+            .all-center {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%,-50%);
+            }
+            .h-center { text-align: center; }
+            .d-block { display: block; }
+            .upcase { text-transform: uppercase; font-weight: bold; }
+            .norm { text-transform: none; font-weight: 400; }
+            .flex-1 { flex: 0 0 100%; }
+            .flex-4 {
+                width: calc(33.3% - 16px);
+                padding: 16px;
+                border: 1px solid var(--secondary-light);
+                border-top: 4px solid var(--secondary-dark);
+                border-radius: 6px;
+                margin: 8px;
+                background: #fff;
+            }
+            .flex-4.center * { text-align: center !important; }
+            .flex-4 .desc { min-height: 55px; }
+            .text-large { font-size: 1.8rem; line-height: 1.8rem; }
+            .text-medium { font-size: 1.4rem; line-height: 1.4rem; }
+            .text-small { font-size: 0.8rem; line-height: 0.8rem; }
+            .red {
+                font-family: 'Averia Serif Libre', cursive;
+                background: var(--main-dark);
+                border-left: 8px solid var(--accent);
+                padding: 8px 42px 8px 12px;
+                color: var(--main-light);
+                overflow: hidden;
+                position: relative;
+                box-shadow: inset 0 -4px 0 var(--accent-yellow);
+            }
+            .red:after {
+                content: "";
+                position:absolute;
+                top: 50%;
+                right: -1rem;
+                width: 0;
+                height: 0;
+                transform: translateY(-50%);
+                border-top: 3rem solid transparent;
+                border-bottom: 3rem solid transparent;
+                border-right: 3rem solid var(--main-light);
+            }
+            .btn-flex__container { display: flex; gap: 12px; }
+            .btn-flex__container .btn { flex: 1 1 100%; }
+            .btn-primary,
+            .btn-dark {
+                --bs-btn-color: #fff;
+                --bs-btn-bg: var(--accent);
+                --bs-btn-border-color: var(--accent);
+                --bs-btn-hover-color: #fff;
+                --bs-btn-hover-bg: var(--accent-hover);
+                --bs-btn-hover-border-color: var(--accent-hover);
+                --bs-btn-focus-shadow-rgb: 232,89,12;
+                --bs-btn-active-color: #fff;
+                --bs-btn-active-bg: var(--accent-hover);
+                --bs-btn-active-border-color: var(--accent-hover);
+                --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+                --bs-btn-disabled-color: #fff;
+                --bs-btn-disabled-bg: var(--main-dark);
+                --bs-btn-disabled-border-color: var(--main-dark);
+                font-weight: 600;
+            }
+            .italic { font-style: italic; }
+            .fa {
+                width: 60px;
+                display: block;
+                text-align: center;
+                color: #fff;
+                font:normal 45px 'FontAwesome';
+                line-height:60px;
+                text-rendering: auto;
+                -webkit-font-smoothing: antialiased;
+            }
+            .fa-angle-double-down:before {content: "\f107";}
+            .bounce {
+                position: absolute;
+                bottom: 30px;
+                left: 50% ;
+                width: 60px;
+                height: 60px ;
+                margin-left:-30px;
+                border: 2px solid #fff;
+                -webkit-border-radius:50%;
+                -moz-border-radius:50%;
+                -ms-border-radius:50%;
+                border-radius:50%;
+                animation: bounce 2s infinite;
+                -webkit-animation: bounce 2s infinite;
+                -moz-animation: bounce 2s infinite;
+                -o-animation: bounce 2s infinite;
+            }
+            .full { flex: 0 0 100%; margin-bottom: 30px; }
+            section:last-of-type { margin-bottom: 90px; }
+
+            /* temporary mods */
+            #ticket-links { display: none !important; }
+            .flex-4 hr { display: none !important; }
+            #cast-roles .flex-4 .audio-label { display: block; }
+            /* Video embeds */
+            .video-wrapper { position: relative; padding-bottom: 56.25%; /* 16:9 */ width: 100%; height: 0; }
+            .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+            div.flex-column { flex-direction: column; gap: 16px; }
+            /* end temporary mods */
+
+            @-webkit-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-webkit-transform: translateY(0);}
+                40% {-webkit-transform: translateY(-30px);}
+                60% {-webkit-transform: translateY(-15px);}
+            }
+
+            @-moz-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-moz-transform: translateY(0);}
+                40% {-moz-transform: translateY(-30px);}
+                60% {-moz-transform: translateY(-15px);}
+            }
+
+            @-o-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-o-transform: translateY(0);}
+                40% {-o-transform: translateY(-30px);}
+                60% {-o-transform: translateY(-15px);}
+            }
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+                40% {transform: translateY(-30px);}
+                60% {transform: translateY(-15px);}
+            }
+
+            @media only screen and (max-width: 1199px) {
+                .flex-4 {
+                    width: calc(50% - 16px);
+                }
+            }
+
+            @media only screen and (max-width: 767px) {
+                .flex-4 {
+                    width: 100%;
+                    padding: 18px 0;
+                    border: none;
+                    border-radius: 0;
+                    background: transparent;
+                    border-bottom: 1px solid var(--secondary-light);
+                }
+
+                .red,
+                .red .text-large {
+                    font-size: 1.3rem;
+                    line-height: 1.3rem;
+                }
+
+                .btn-flex__container {
+                    display: flex;
+                    flex-wrap: wrap;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="navbar navbar-collapse navbar-dark bg-custom fixed">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand averia italic" href="#">Reading Musicals</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+                        <!--
+                        <li class="nav-item">
+                            <a class="nav-link" href="#tickets">Tickets</a>
+                        </li>
+                        -->
+                        <!-- 
+                        <li class="nav-item">
+                            <a class="nav-link" href="#auditions">Auditions</a>
+                        </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#roles">Roles</a>
+                            </li>
+                        -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="#cast">Cast Notes</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#important-dates">Important Dates</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#rtracks">Rehearsal Tracks</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#volunteer">Required Parent Help</a>
+                        </li>
+                        <!--
+                        <li class="nav-item">
+                            <a class="nav-link" href="#playbills">Playbills</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#purchase">Purchase Pics and Vids</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#choreography">Choreography</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#hair-makeup">Hair &amp; Makeup</a>
+                        </li>
+                        -->
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Banner -->
+        <section id="hero" class="h-center pt-5 pb-5">
+            <img src="/imgs/fnj-logo.png" alt="Disney and Pixar's Finding Nemo Jr." class="all-center m-auto d-block pt-3 mb-5">
+
+            <div class="scroll-down">
+                <a href="#casting" style="text-decoration:none;">
+                    <div class="bounce">
+                        <i class="fa fa-angle-double-down"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <div class="container">
+
+            <!-- Audition Info -->
+            <section id="audition-info">
+                <a id="auditions" class="pb-5 op-0">auditions</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Auditions</span></h2>
+                <!--<p style="padding: 6px 10px; border: 1px solid black; width: fit-content;"><em>Download your final reminder and checklist <strong><a href="/docs/Final_Reminder_Information_for_Auditions.pdf">HERE</a></strong>.</em></p>-->
+                <p>Your Directors, Cacia McKinnon and Kimi Terault, are excited to present our 2026/2027 Reading Elementary musical, Disney / Pixar's Finding Nemo, Jr.</p>
+                <p>Audition packets will be available after 3:30pm on Monday, October 12th.</p>
+                <p>Audition sign-ups are now available. Audition dates will be October 26th, 27th, 29th and 30th from 3:35 pm - 6:05 pm. Follow the instructions below to reserve your audition spot.</p>
+                <ol>
+                    <li>Download and print the audition packet found <b><a href="/docs/finding-nemo-jr-audition-packet.pdf">HERE</a></b>. Please read the parent letter carefully. <b><i>Fill out and sign the Audition Form and fill in the Conflict Calendar, your child will need to bring both of these with them to their audition</i></b>.</li>
+                    <li>Download the sheet music packet found <b><a href="/docs/nemo-sheet-music-packet.pdf">HERE</a></b>. All of the sheet music for the audition songs can be found in this packet and correspond to the music cuts found in the <a href="#roles">Roles</a> section.</li>
+                    <li>Fill out the Cast Member Questionnaire <b><a href="https://forms.gle/4G1yXymuUwLSFsCC8" target="_blank">HERE</a></b></li>
+                    <li>Sign Up for an audition time <b><a href="https://www.signupgenius.com/go/10C084AA9A629A3FCC52-66303061-finding" target="_blank">HERE</a></b></li>
+                    <li>Pay participation fees by Debit or Credit card <b><a href="https://readingwranglers.givebacks.com/shop/items/234832050362" target="_blank">HERE</a></b>. Or by check or cash in the Reading Elementary office (Checks should be made payable to Reading Elementary PTA.</li>
+                </ol>
+                <!--
+                <p> Character audition vocal and instrumental tracks will be available for listening and download in the <a href="#roles">Roles</a> section below as soon as audition signups open. Please come prepared to sing the song associated with your preferred character, and perform the lines provided at time of audition.</p>
+                <p>We anticipate having 2 casts again this year so please be sure to indicate your preferred cast rehearsal days, either  M/W/F (Lost Cast) or T/Th/F (Found Cast. We will try our best to assign everyone to the cast with the requested rehearsal schedule, however due to cast size we may not be able to honor all requests.</p>
+                <p>A cast list will be posted at the school and all cast members will be notified via email by Friday, November 22nd.</p>
+                <p>If you have questions contact us at <a href="mailto:info@readingmusicals.com">info@readingmusicals.com</a>.</p>
+                <p><strong><em>Notice:</em></strong> <em>At this time auditions are only open to 3rd through 6th graders. Everyone who auditions will be cast in the show. All participants will need to pay a $50 participation fee. (See audition packet for details)</em></p>
+                <a id="audition-sides" class="pb-5 op-0">auditions</a>
+                <p><strong>Audition Sides:</strong></p>
+                <p>All cast members read lines during their audition, even if they don't want a speaking role in the show. They do not need to be memorized. This helps us see characterization, emotion and reaction through their voice and body language! Based on their top character choice, they pick the associated lines to perform for us (i.e. if you're trying out for Anna, you'll read Anna's lines, etc.. They only need to read the highlighted and labeled portions of their named character choice. If they just want to be part of a group/ensemble, they can pick ANY of the character line choices to perform. Copies will be available at the check-in table to review and in the audition room to hold throughout their line delivery. Line options are linked below:</p>
+                <ul>
+                    <li><a href="/docs/Anna.pdf">Anna</a></li>
+                    <li><a href="/docs/Bulda.pdf">Bulda</a></li>
+                    <li><a href="/docs/Elsa.pdf">Elsa</a></li>
+                    <li><a href="/docs/Hans.pdf">Hans</a></li>
+                    <li><a href="/docs/King_Agnarr.pdf">King Agnarr</a></li>
+                    <li><a href="/docs/Kristoff.pdf">Kristoff</a></li>
+                    <li><a href="/docs/Olaf.pdf">Olaf</a></li>
+                    <li><a href="/docs/Pabbie.pdf">Pabbie</a></li>
+                    <li><a href="/docs/Queen_Iduna.pdf">Queen Iduna</a></li>
+                    <li><a href="/docs/Sven.pdf">Sven</a></li>
+                    <li><a href="/docs/Young_and_Middle_Anna.pdf">Young and Middle Anna</a></li>
+                    <li><a href="/docs/Young_and_Middle_Elsa.pdf">Young and Middle Elsa</a></li>
+                </ul>-->
+            </section>
+
+            <!-- Ticket Link -->
+            <section id="ticket-links">
+                <a id="tickets" class="pb-5 op-0">tickets</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Tickets</span></h2>
+                <!--<p>Cast party coming up! Check important dates section for more details</p>-->
+                <p>Tickets are now on sale at the links below for each cast. Get yours before their gone!</p>
+
+                <p><a class="btn btn-dark" href="https://events.ticketleap.com/tickets/reading-elementary-musicals/queen-s-court-muscial-alice-in-wonderland-jr" title="Finding Nemo Jr | Queen's Court Cast (MW Rehearsals) Tickets" target="_blank">Queen's Court Cast Tickets</a></p>
+                <p><a class="btn btn-dark" href="https://events.ticketleap.com/tickets/reading-elementary-musicals/rabbit-hole-musical-alice-in-wonderland-jr" title="Finding Nemo Jr | Rabbit Hole Cast (TTH Rehearsals) Tickets" target="_blank">Rabbit Hole Cast Tickets</a></p>
+            </section>
+
+            <!-- Casting -->
+            <section id="casting">
+                <a id="cast" class="pb-5 op-0">Cast</a>
+                <h2 class="upcase mt-5 mb-5 red"><span class="text-large italic">Cast Notes</span></h2>
+                <p>Hooray, it's time to get underway! We're diving into rehearsals this week and we're so excited to see all of you. Be sure to watch the <a href="#important-dates">imporant dates</a> calendar to see what days you are called. If you haven't already, please be sure to complete the tasks below as soon as possible.</p>
+                <ol>
+                    <li>Fill out the Cast Member Questionnaire <b><a href="https://forms.gle/4G1yXymuUwLSFsCC8" target="_blank">HERE</a></b></li>
+                    <li>Pay participation fees by Debit or Credit card <b><a href="https://readingwranglers.givebacks.com/shop/items/234832050362" target="_blank">HERE</a></b>. Or by check or cash in the Reading Elementary office (Checks should be made payable to Reading Elementary PTA.</li>
+                </ol>
+                <!--<h3><em>Tickets are now on sale, please navigate to the ticket section for links to purchase.</em></h3>
+                <p>Cast party coming up! Check important dates section for more details</p>
+                <p>Cast Lists Are Ready!!</p>
+                <p>First, I have to admit the last two weeks have been extremely fun.  Many hours of hard work went into determining these final cast lists.  We honestly have some of the most talented children in our community!! Please commend them all for auditioning, they are all so brave and I'm very proud of each and every one of them. The day has arrived for announcing our Cast Lists for Beauty and The Beast, Jr. at Reading Elementary, we are so excited!!  These lists are posted at the school for the student body to see, they are in the hallway by the cafeteria. They have also been emailed out to all parent/guardian email addresses that I have on file.</p>
+                <p>A few reminders for all parents and participants:</p>
+                <ul>
+                    <li>If you have already paid your $35.00 participation fee, thank you!!  If you have not yet, please remember the required $35.00 participation fee for each participating cast member is due ASAP.  If you are in need of any assistance with this, please don't hesitate to let us know, we can work with any circumstance.</li>
+                    <li>The Parent Meeting is this Thursday, November 30, 2023 in the cafeteria at Reading Elementary, starting at 6:00 pm.</li>
+                    <li>Scripts will be handed out to ALL CAST MEMBERS on Friday, December 1, 2023.  This will include a little introductory cast meeting in the cafeteria, which we'll try to keep within 30 minutes, from 1:30 pm - 2:00 pm.</li>
+                    <li>Please let your children know for all rehearsals they are required to bring a water bottle, their script, a pencil and a highlighter (if they have one, if not I will have some extras at rehearsal if anyone needs to borrow one.</li>
+                    <li>Rehearsalls begin on Monday, December 4, 2023 at 3:30 pm the Full Village Cast is called to rehearsal and Tuesday, December 5, 2023 at 3:30 pm the Full Castle Cast is called to rehearsal.  Please watch the website readingmusicals.com for updates on rehearsal schedules as well as who is required to attend each day as not all cast members will be required every day!!</li>
+                    <li>Please let me know immediately if there are any issues with the days assigned to your cast member.  Our Village Cast is MWF rehearsals and our Castle Cast is TTHF Rehearsal.</li>
+                </ul>-->
+                <p>If your child needs to be excused due to illness, will be coming late, or leaving early please email in advance at <a href="mailto:info@readingmusicals.com">info@readingmusicals.com</a>. If you're reaching out same-day please text Cacia at the number provided in our weekly emails.</p>
+                <!--<p>If you haven't already, please fill out the Cast Member Questionnaire <a href="https://docs.google.com/forms/d/e/1FAIpQLSdouKwlOeew6wJfRQ5LrDIw-Gq6NKPkMZ0ywC1aFDv5thi4dg/viewform">HERE</a></p>-->
+                <!--
+                    <p>Please pay participation fees by Debit or Credit card <a href="https://readingwranglers.givebacks.com/shop/items/c58da8023d">HERE</a> or by check or cash in the Reading Elementary office (Checks should be made payable to Reading Elementary PTA. All fees <strong>MUST BE PAID BY DECEMBER 1st</strong></p>
+                
+                <h3>Performances Are Only 1 Week Away</h3>
+                <p>This is our last week to sure up the show as we perform next week! We will spend Monday, Tuesday, and Wednesday doing some final scene cleanup and focusing on increasing our pace to help trim down run time to where it needs to be. Thursday and Friday and Dress and Tech rehearsals where we will be mic'd and in full costumes, please make sure your kids are in their base layers for those rehearsals. We are not requiring hair or makeup for these rehearsals. We may have some moms here doing some test makeup on few select characters at Cacia's discretion.</p>
+                <p><strong><u>Please continue to practice with your children at home, it is so important that they are prepared and understand their cue lines and timing.</u></strong></p>
+                <p><strong><u>MEMORIZATION!</u></strong> Everyone should be completely memorized at this point so we can focus on running the full show without having to stop to feed lines. Please go through the script with your children and read their cue lines to them (the line before their line) and make sure they know and can recite their line as written in the script. Accuracy is important as it can affect the next child, lighting cues, music cues, and more.</p>
+
+                <p><strong><u>REHEARSAL TRACKS!</u></strong> Vocal Tracks have been removed from the website. Please make sure you are practicing with the Instrumental Tracks to prepare for performances!</p>
+                <p><strong><u>ON STAGE!</u></strong> This is the first week that we will be working on blocking/choreography ON STAGE!!  In rehearsal, I always tell the casts to ask at home if they are scheduled for rehearsal or not.  This helps me know that you are all involved in the process.  Please look up the schedules on the website and pay attention to which cast(s) and member(s) are called each day, since for the next little while, not everyone will be called everyday.  Some of you are signed up to volunteer, if your child is not called and you need to switch to a different volunteer day, please do so through SignUp Genius.  A big part of how we plan what we are working on during rehearsal each day depends on who is available, which is why we collected conflict calendars from everyone during auditions.  When anyone is absent it can affect how we are able to complete blocking/choreography that day.  If your child is called for a rehearsal, please remind them that they are expected to attend, unless I am already aware they will not be there.  If they miss a rehearsal, they will be responsible for catching up on what they missed.  If they have a counterpart, the person who plays their same character in the opposite cast, I will most likely ask them to communicate with them on what they missed.</p>
+
+                <p><strong><u>CHARACTER TRACKING SHEETS!</u></strong>  Before winter break, I filled out and provided a copy of what is called a Character Tracking sheet to every single cast member.  On this sheet I marked exactly which scenes and songs their character will be on stage, off stage or performing from in the wings.  That way, they don't have to ask me over and over again, during rehearsals.  They can look at the sheet and know for sure.  Then I informed them they will all be required to bring the sheet with them to all the rehearsals when we do blocking/choreography.  This is so they can fill in the rest of the sheet with their entrance info., exit info., landing locations, miscellaneous info. like costume change info., prop info. etc.  Please remind them they need to have these in hand at each rehearsal moving forward through performances.  If they have lost theirs please print them a copy of the template, which can be downloaded <a href="https://drive.google.com/uc?export=download&id=14PwSzvuhZkoeNZaONEvyU0cw0mlfPvrO">here</a>.  They will need to fill back in the information about the scenes/songs they are in.</p>
+
+                <p><strong><u>COSTUME BASE LAYERS!</u></strong> If you don't already have these, please get them for your child(ren) before cast picture day, since they are required for ALL CAST MEMBERS to be able to wear a costume!  Photo examples are included in the email that was sent out on 1/11.</p>
+                <ul>
+                    <li><strong>BOYS:</strong> Form Fitting Black Shorts - Dance Shorts/Jazz Shorts/Compression Style Shorts/Spandex Bike Shorts (NO BASKETBALL SHORTS - they look too baggy under costumes) and a White or Nude Colored Tank Top.</li>
+                    <li><strong>Girls:</strong> Form Fitting Black Shorts - Dance Shorts/Jazz Shorts/Compression Style Shorts/Spandex Bike Shorts, and a White or Nude colored Cami or Tank Top.</li>
+                    <li><strong>EXCEPTIONS:</strong>  Small Alice, Regular Alice, Tall Alice and Dodo Bird ONLY, need White Shorts please.</li>
+                </ul>
+                -->
+            </section>
+
+            <!-- Roles -->
+            <section id="cast-roles" class="d-flex flex-row flex-wrap">
+                <a id="roles" class="pb-5 op-0">roles</a>
+
+                <!-- Leads -->
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Role Descriptions (Primary Storytellers)</span></h2>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Nemo</h3>
+                    <p class="desc">A curious young clownfish, born with a "lucky fin," who brims with a sense of wonder and an eagerness for adventure</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Thats-My-Dad.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Thats-My-Dad.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Thats-My-Dad.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Thats-My-Dad.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Marlin</h3>
+                    <p class="desc">Nemo's anxious and overprotective father, a clownfish who prefers the safety of his anemone to the unknowns of the open ocean</p>
+                    <h5>Gender: Male</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World-Marlin.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World-Marlin.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World-Marlin.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World-Marlin.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Dory</h3>
+                    <p class="desc">An optimistic, bubbly, and sociable blue tang who experiences frequent short-term memory loss</p>
+                    <h5>Gender: Female</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Just-Keep-Swimming.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Just-Keep-Swimming.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Just-Keep-Swimming.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Just-Keep-Swimming.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            
+                <!-- Supporting -->
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Role Descriptions (Featured Roles)</span></h2>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Coral</h3>
+                    <p class="desc">Nemo's brave mom and Marlin's wife</p>
+                    <h5>Gender: Female</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Pearl</h3>
+                    <p class="desc">An excitable and friendly flapjack octopus</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Sheldon</h3>
+                    <p class="desc">An H<sub>2</sub>O-intolerant seahorse with an appetite for trouble</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Tad</h3>
+                    <p class="desc">A self-admittedly obnoxious butterflyfish</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Professor Ray</h3>
+                    <p class="desc">Nemo's enthusiastic, encyclopedic stingray teacher</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Scuba Mask Dancer</h3>
+                    <p class="desc">A performer who floats the diver's mask through the water</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Bruce</h3>
+                    <p class="desc">The intimidating ringleader of the sharks who is dedicated to adopting a vegetarian diet</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Chum and Anchor</h3>
+                    <p class="desc">Two of Bruce's loyal shark cronies</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Bubbles</h3>
+                    <p class="desc">A friendly yellow tang who is captivated by bubbles and exclusively uses the word to communicate</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Bloat</h3>
+                    <p class="desc">An open-minded and supportive blowfish who is proud to be part of the Tank Gang</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Gurgle</h3>
+                    <p class="desc">A nervous royal gramma fish who enjoys the regulated cleanliness of the aquarium tank</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Peach</h3>
+                    <p class="desc">A mature, down-to-earth starfish who offers guidance and reassurance to all</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Gill</h3>
+                    <p class="desc">A relentless and inspiring leader with a set of battle scars and a torn fin who will stop at nothing to return to the freedom of the ocean</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/We-Swim-Together.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Nigel</h3>
+                    <p class="desc">A friendly, sharp-eyed pelican who is proud to know all the local happenings of Sydney Harbour</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Crush</h3>
+                    <p class="desc">A laid-back 150-year-old sea turtle who knows how to hang loose</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Squirt</h3>
+                    <p class="desc">The fearless, buoyant offspring of Crush</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            
+
+                <!-- Ensemble -->
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Role Descriptions (Ensemble)</span></h2>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Sea Chorus</h3>
+                    <p class="desc">An assortment of ocean creatures that Marlin and Dory interact with on their journey, including Angelfish, Damselfish, Barracuda, Moonfish, Jellyfish, Sea Turtles, Grouper, Lobsters, Octopuses, Electric Eels, and Seahorses</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Reef Parents</h3>
+                    <p class="desc">Including Sheldon's Parent, Pearl's Parent, and Tad's Parent, adult sea creatures who drop their kids at school</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Sharks</h3>
+                    <p class="desc">A frenzy of sharp-toothed ex-carnivores and the nervous Fish "Friends" they bring along to prove their newfound vegetarian ways</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Fish-Are-Friends.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Seagulls</h3>
+                    <p class="desc">A pesky flock of birds, and the frustrated Vacationer they bother for a snack</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Big-Blue-World.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+                <div class="flex-4 center">
+                    <h3 class="upcase">Sea Turtles</h3>
+                    <p class="desc">A righteously chill group, including Kai, Breeze, and Sea Turtle Kids</p>
+                    <h5>Gender: Any</h5>
+                    <div class="audition-music">
+                        <hr>
+                        <p class="audio-label"><em>Audition track with vocals</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/vocal/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                        <p class="audio-label"><em>Audition track instrumental</em></p>
+                        <audio controls preload="none" class="lazy-audio">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.mp3" type="audio/mp3">
+                            <source data-src="/audio/auditions/instrumental/Go-with-the-Flow.ogg" type="audio/ogg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Important Dates -->
+            <section id="dates" class="d-flex flex-row flex-wrap">
+                <a id="important-dates" class="pb-5 op-0">important dates</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Important Dates</span></h2>
+                <p>Be sure to add these dates to your calendar. Cast members called for each rehearsal will be updated and listed here, so please check back often.</p>
+                <p>Assembly Performances (Only parents signed up to volunteer will be allowed in the building):</p>
+                <ul style="width: 100%;">
+                    <li>Monday, March 1st, 2027 | Lost Cast 9:15am, Found Cast 1:30 pm (call times TBD)</li>
+                </ul>
+                <p>Ticketed Performances:</p>
+                <ul style="width: 100%;">
+                    <li>Tuesday, March 2nd, 2027 | Found Cast 6:30 pm (call time TBD)</li>
+                    <li>Wednesday, March 3rd, 2027 | Lost Cast 6:30 pm (call time TBD)</li>
+                    <li>Thursday, March 4th, 2027 | Found Cast 6:30 pm (call time TBD)</li>
+                    <li>Friday, March 5th, 2027 | Found Cast 6:30 pm (call time TBD)</li>
+                    <li>Saturday, March 6th, 2027 | Lost Cast 3:00pm, Found Cast 6:30 pm (call times TBD)</li>
+                </ul>
+                <div style="width: 100%;">
+                    <!-- bmckinnondesign account-->
+                    <script id="timely_script" class="timely-script" src="https://events.timely.fun/embed.js" data-src="https://events.timely.fun/dqibpz4s/" data-max-height="0" ></script>
+                </div>
+            </section>
+
+            <!-- Rehearsal Tracks-->
+            <section id="tracks" class="d-flex flex-row flex-wrap">
+                <a id="rtracks" class="pb-5 op-0">rehearsal tracks</a>
+                <h2 class="upcase mt-5 mb-5 red"><span class="text-large italic">Rehearsal Tracks</span></h2>
+                <p style="flex: 0 0 100%;">Hey cast, please use the tracks below to practice at home. You can view the schedule for when we'll be learning each of these songs/interludes by looking at the <a href="#important-dates">cast calendar</a>.</p>
+                <p><strong>NOTICE:</strong> as of 2/4/26 audio elements have been moved to lazy loading to help with initial site load times. This means you will not see track length until the track has completely loaded and is ready to play. Tracks will begin to load as they scroll into the viewport.</p>
+<div class="flex-4">
+                    <h3 class="upcase">Prologue</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/01_Prologue.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/01_Prologue.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/01_Prologue.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/01_Prologue.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Barracuda Attack</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/02_Barracuda_Attack.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/02_Barracuda_Attack.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/02_Barracuda_Attack.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/02_Barracuda_Attack.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">I’ve Got You</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/03_Ive_Got_You.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/03_Ive_Got_You.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/03_Ive_Got_You.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/03_Ive_Got_You.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Big Blue World (Part 1)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/04_Big_Blue_World_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/04_Big_Blue_World_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/04_Big_Blue_World_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/04_Big_Blue_World_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Big Blue World (Part 2)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/05_Big_Blue_World_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/05_Big_Blue_World_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/05_Big_Blue_World_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/05_Big_Blue_World_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">First-Timer</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/06_First-Timer.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/06_First-Timer.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/06_First-Timer.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/06_First-Timer.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">The Drop-Off</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/07_The_Drop-Off.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/07_The_Drop-Off.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/07_The_Drop-Off.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/07_The_Drop-Off.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">The Boat</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/08_The_Boat.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/08_The_Boat.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/08_The_Boat.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/08_The_Boat.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Abduction / Big Blue World (Reprise)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/09_Abduction__Big_Blue_World_Reprise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/09_Abduction__Big_Blue_World_Reprise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/09_Abduction__Big_Blue_World_Reprise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/09_Abduction__Big_Blue_World_Reprise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Dory’s Ditty</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/10_Dorys_Ditty.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/10_Dorys_Ditty.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/10_Dorys_Ditty.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/10_Dorys_Ditty.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Shark Territory</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/11_Shark_Territory.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/11_Shark_Territory.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/11_Shark_Territory.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/11_Shark_Territory.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Fish Are Friends Not Food</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/12_Fish_Are_Friends_Not_Food.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/12_Fish_Are_Friends_Not_Food.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/12_Fish_Are_Friends_Not_Food.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/12_Fish_Are_Friends_Not_Food.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Seagulls 1</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/13_Seagulls_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/13_Seagulls_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/13_Seagulls_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/13_Seagulls_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Where’s My Dad</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/14_Wheres_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/14_Wheres_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/14_Wheres_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/14_Wheres_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">How Am I Going to Get Out of Here</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/15_How_Am_I_Going_to_Get_Out_of_Here.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/15_How_Am_I_Going_to_Get_Out_of_Here.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/15_How_Am_I_Going_to_Get_Out_of_Here.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/15_How_Am_I_Going_to_Get_Out_of_Here.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">We Swim Together</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/16_We_Swim_Together.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/16_We_Swim_Together.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/16_We_Swim_Together.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/16_We_Swim_Together.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Just Keep Swimming (Part 1)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/18_Just_Keep_Swimming_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/18_Just_Keep_Swimming_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/18_Just_Keep_Swimming_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/18_Just_Keep_Swimming_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Just Keep Swimming (Part 2)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/19_Just_Keep_Swimming_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/19_Just_Keep_Swimming_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/19_Just_Keep_Swimming_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/19_Just_Keep_Swimming_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Seagulls 2</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/20_Seagulls_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/20_Seagulls_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/20_Seagulls_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/20_Seagulls_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">It’s Go Time!</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/22_Its_Go_Time.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/22_Its_Go_Time.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/22_Its_Go_Time.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/22_Its_Go_Time.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Not My Dad</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/23_Not_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/23_Not_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/23_Not_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/23_Not_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Go with the Flow</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/25_Go_with_the_Flow.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/25_Go_with_the_Flow.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/25_Go_with_the_Flow.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/25_Go_with_the_Flow.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Go with the Flow (Playoff)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/26_Go_with_the_Flow_Playoff.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/26_Go_with_the_Flow_Playoff.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/26_Go_with_the_Flow_Playoff.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/26_Go_with_the_Flow_Playoff.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">One Dedicated Father</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/27_One_Dedicated_Father.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/27_One_Dedicated_Father.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/27_One_Dedicated_Father.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/27_One_Dedicated_Father.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">That’s My Dad</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/28_Thats_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/28_Thats_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/28_Thats_My_Dad.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/28_Thats_My_Dad.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">No Time to Waste</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/29_No_Time_to_Waste.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/29_No_Time_to_Waste.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/29_No_Time_to_Waste.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/29_No_Time_to_Waste.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">We Swim Together (Reprise)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/30_We_Swim_Together_Reprise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/30_We_Swim_Together_Reprise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/30_We_Swim_Together_Reprise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/30_We_Swim_Together_Reprise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Nemo Escapes</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/31_Nemo_Escapes.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/31_Nemo_Escapes.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/31_Nemo_Escapes.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/31_Nemo_Escapes.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Seagulls 3</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/32_Seagulls_3.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/32_Seagulls_3.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/32_Seagulls_3.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/32_Seagulls_3.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">A Funny Thing to Promise</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/34_A_Funny_Thing_to_Promise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/34_A_Funny_Thing_to_Promise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/34_A_Funny_Thing_to_Promise.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/34_A_Funny_Thing_to_Promise.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Just Keep Swimming Together</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/35_Just_Keep_Swimming_Together.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/35_Just_Keep_Swimming_Together.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/35_Just_Keep_Swimming_Together.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/35_Just_Keep_Swimming_Together.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Finale (Part 1)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/36_Finale_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/36_Finale_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/36_Finale_Part_1.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/36_Finale_Part_1.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Finale (Part 2)</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/37_Finale_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/37_Finale_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/37_Finale_Part_2.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/37_Finale_Part_2.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+<div class="flex-4">
+                    <h3 class="upcase">Bows</h3>
+                    <hr>
+                    <p class="audio-label"><em>Rehearsal track with vocals</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/vocal/38_Bows.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/vocal/38_Bows.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <p class="audio-label"><em>Rehearsal track instrumental</em></p>
+                    <audio controls preload="none" class="lazy-audio">
+                        <source data-src="/audio/rehearsal/instrumental/38_Bows.mp3" type="audio/mp3">
+                        <source data-src="/audio/rehearsal/instrumental/38_Bows.ogg" type="audio/ogg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+
+            </section>
+
+            <!-- Choreography -->
+            <!--
+            <section id="choreo">
+                <a id="choreography" class="pb-5 op-0">choreography videos</a>
+                <h2 class="upcase mt-5 mb-5 red"><span class="text-large italic">Choreography</span></h2>
+                <p>Check back often as we will be posting additional choreography tutorials as they become available.</p>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/6f5RaAzBlc4" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/77a_XuoG2Qw" title="YouTube video player" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+            -->
+
+        <!--
+
+            <section id="makeup" class="d-flex flex-row flex-wrap">
+                <a id="hair-makeup" class="pb-5 op-0">hair and makeup</a>
+                <h2 class="upcase mt-5 mb-5 red"><span class="text-large italic">Hair &amp; Makeup</span></h2>
+                <p>Here are some ideas for hair for the play. You don't need to do these exact styles, they are just for your reference. Newsies is set in the year 1899, the late Victorian era. I searched on Pinterest, late Victorian hairstyles, for inspiration if these links aren't working. Please talk to Shannon Carter if you have any questions <a href="tel:18012434068">801-243-4068</a>.</p>
+                <div class="flex-4">
+                    <h3>Medda</h3>
+                    <p><em><b>Hair</b></em> - fancy updo, here is a tutorial for an idea on how to get tight ringlets. I have a very small curling wand if anyone needs to borrow it.<br><a href="https://pin.it/6nwI9bV">https://pin.it/6nwI9bV</a></p>
+                    <p><em><b>Makeup</b></em> - she needs to have dramatic makeup and we have Shanna McBride available to help with that if needed, she is a professional make up artist.</p>
+                </div>
+                <div class="flex-4">
+                    <h3>Katherine</h3>
+                    <p><em><b>Hair</b></em> - curled and partly up in barrettes or bobby-pins <a href="https://babesinhairland.com/curlformers/pile-of-curls-a-headband/?ssp_iabi=1677023415133">https://babesinhairland.com/curlformers/pile-of-curls-a-headband/?ssp_iabi=1677023415133</a></p>
+                    <p><em><b>Makeup</b></em> - Full makeup, pink blush and lips, black mascara, neutral eyeshadow</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Hannah</h3>
+                    <p><em><b>Hair</b></em> - a low loose bun <a href="https://youtu.be/V_fXPXLHJOQ">https://youtu.be/V_fXPXLHJOQ</a></p>
+                    <p><em><b>Makeup</b></em> - pink blush and lips, black mascara, neutral eyeshadow</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Dorothy</h3>
+                    <p><em><b>Hair</b></em> - curls or some nicer type of hairdo <a href="https://youtu.be/KJIeNvEosxo">https://youtu.be/KJIeNvEosxo</a></p>
+                    <p><em><b>Makeup</b></em> - Full makeup, pink blush and lips, black mascara, neutral eyeshadow</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Darcy</h3>
+                    <p><em><b>Hair</b></em> - nicer hairstyle but not too fancy <a href="https://www.pinterest.com/pin/121245414960077257/">https://www.pinterest.com/pin/121245414960077257/</a></p>
+                    <p><em><b>Makeup</b></em> - Full makeup, pink blush and lips, black mascara, neutral eyeshadow</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Bowery Brigade</h3>
+                    <p><em><b>Hair</b></em> - They will have headbands, please wear hair pulled back into a bun or braids and then take it down for when they turn into Newsies. Example would be two braids pinned up in an updo and then take out pins and it can be two braids down for the Newsie scenes.  They will have plenty of time to change their hairstyle and parents are welcome to come help them with their hair at intermission.</p>
+                    <p><em><b>Makeup</b></em> - Full makeup, pink blush and lips, black mascara, neutral eyeshadow</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Male leads</h3>
+                    <p><em><b>Hair</b></em> - most of you will have a hat on, if not, just nicely combed hair with some gel to hold it into place should be good.</p>
+                    <p><em><b>Makeup</b></em> - stage makeup foundation, pink cheeks and lips, mascara on top lashes only!! We won't see your face on stage if you don't wear any makeup.</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Newspaper staff</h3>
+                    <p><em><b>Hair</b></em> - please have neat hair, girls with a low bun and boys hair parted and gelled down if possible.</p>
+                    <p><em><b>Makeup</b></em> - stage makeup foundation, pink cheeks and lips, mascara. We won't see your face on stage if you don't wear any makeup.</p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Newsies</h3>
+                    <p><em><b>Girls</b></em> - hair in loose braids, pigtails or down and messy. Some girls will have hats, if you have a hat make sure your hairstyle will work with it.</p>
+                    <p><em><b>Boys</b></em> - will wear hats</p>
+                    <p><em><b>Makeup</b></em> - stage makeup foundation, pink cheeks and lips, mascara top lashes only!!! We won't see your face on stage if you don't wear any makeup.</p>
+                    <p><em><u>We will put smudges on their faces after they get costumes on so don't worry about doing that at home.</u></em></p>
+                </div>
+                <div class="flex-4">
+
+                    <h3>Police officers</h3>
+                    <p><em><b>Hair</b></em> - you will wear police caps, girls wear hair in a low ponytail.</p>
+                    <p><em><b>Makeup</b></em> - stage makeup foundation, pink cheeks and lips, mascara. We won't see your face on stage if you don't wear any makeup.</p>
+                </div>
+            </section>
+        -->
+
+            <section id="vol" class="d-flex flex-row flex-wrap">
+                <a id="volunteer" class="pb-5 op-0">volunteers needed</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Required Parent Help</span></h2>
+                <!--p>Required Parent Help signups will be coming soon.</p>-->
+                <p>For a child to be eligible to participate, it's mandatory for parents/guardians to help, throughout the entire production. Below outlines the minimum amount of help expected, per family (even if you have more than one child participate in the show, the minimum does not change):</p>
+                <ul>
+                    <li>Twice during regular 1 ½-hour rehearsals (11/9/2026 – 1/21/2027)</li>
+                    <li>Once during any of the following rehearsals: 2-hour rehearsals (1/22/2027 – 2/4/2027) / 2 ½-hour rehearsals/full-run rehearsals (2/5/2027 – 2/18/2027) 3-hour dress/tech rehearsals (2/19/2027 – 2/26/2027)</li>
+                    <li>Once during the week of performances (3/1/2027 – 3/6/2027) - Consider signing up to help with the opposite cast shows so you can watch your own childs shows.</li>
+                    <li>Once in one of the following ways: picture day/build days/snack donations/home help/costume help/misc.</li>
+                </ul>
+                <p>We need ALL PARENT HELP slots to be filled by December 31, 2026. We really don't want to have to assign slots to anyone who has not already signed up for the minimum requirements, so please get signed up as soon as possible!</p>
+                <div class="flex-column">
+                    <p><a class="btn btn-dark" href="https://www.signupgenius.com/go/10C084AA9A629A3FCC52-66303320-finding" title="Sign up to Volunteer" target="_blank">Sign Up to Volunteer</a></p>
+                </div>
+            </section>
+            <section id="playbill-links">
+                <a id="playbills" class="pb-5 op-0">Playbills</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Playbills</span></h2>
+                <p>Click a link below to download the playbill for that cast:</p>
+
+                <p><a class="btn btn-dark" href="/docs/playbills/Alice-in-Wonderland-Jr_Queens-Court-Cast-Playbill.pdf" title="Finding Nemo Jr | Queen's Court Cast (MW Rehearsals) Playbill" target="_blank">Queen's Court Cast Playbill</a></p>
+                <p><a class="btn btn-dark" href="/docs/playbills/Alice-in-Wonderland-Jr_Rabbit-Hole-Cast-Playbill.pdf" title="Finding Nemo Jr | Rabbit Hole Cast (TTH Rehearsals) Playbill" target="_blank">Rabbit Hole Cast Playbill</a></p>
+            </section>
+            <!--
+            <section id="pics-links">
+                <a id="purchase" class="pb-5 op-0">purchase</a>
+                <h2 class="flex-1 upcase mt-5 mb-5 red"><span class="text-large italic">Purchase Images and Videos</span></h2>
+                <p>A special thanks to Professional Photographer, Catherine Dean Photography and professional Videographers, provided by the Christensen family for donating their time to capture magical memories for our casts. All digital copies have a potential delivery date of 04/15/2024.</p>
+                <p><a class="btn btn-dark" href="https://www.thredn.com/collections/beauty-and-the-beast-media" title="Beauty and the Beast Jr | Purchase Cast Pics and Videos" target="_blank">Purchase Cast Pics and Videos</a></p>
+            </section>
+            -->
+        </div>
+        <footer style="margin-top: 60px; padding: 20px 0; text-align: center; background-color: var(--main-dark);">
+            <small style="color: var(--main-light);">&copy;<span class="year">2026</span> | <a href="https://weblion.io" style="color: var(--main-light);">Web Lion, LLC</a></small>
+        </footer>
+
+        <script>
+            const navLinks = document.querySelectorAll('.nav-item')
+            const menuToggle = document.getElementById('navbarSupportedContent')
+            navLinks.forEach((l) => {
+                l.addEventListener('click', () => { menuToggle.classList.remove('show') })
+            })
+
+            //Load audio tracks
+            document.addEventListener("DOMContentLoaded", function() {
+            var lazyTracks = [].slice.call(document.querySelectorAll("audio.lazy-audio"));
+
+            if ("IntersectionObserver" in window) {
+                var lazyTrackObserver = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(function(audio) {
+                    if (audio.isIntersecting) {
+                    for (var source in audio.target.children) {
+                        var audioSource = audio.target.children[source];
+                        if (typeof audioSource.tagName === "string" && audioSource.tagName === "SOURCE") {
+                        audioSource.src = audioSource.dataset.src;
+                        }
+                    }
+
+                    audio.target.load();
+                    audio.target.classList.remove("lazy-audio");
+                    lazyTrackObserver.unobserve(audio.target);
+                    }
+                });
+                });
+
+                lazyTracks.forEach(function(lazyAudio) {
+                lazyTrackObserver.observe(lazyAudio);
+                });
+            }
+            });
+
+            // Insert the current year (YYYY) into any span with class "year"
+            function setCurrentYear() {
+                const year = new Date().getFullYear();
+                document.querySelectorAll('span.year').forEach((el) => {
+                    el.textContent = year;
+                });
+            }
+
+            window.addEventListener('load', setCurrentYear);
+
+        </script>
+    </body>
+</html>

@@ -1,0 +1,14 @@
+# Apache-only config (GitHub Pages ignores it)
+.htaccess
+
+# Old/unused pages
+index-old.html
+archived/
+tmp/
+
+# Audio and document archives not linked from the live site (~1 GB)
+audio/archive/
+audio/rehearsal/bnb-archive/
+audio/rehearsal/frozen-archive/
+docs/archived/
+FrozenJr

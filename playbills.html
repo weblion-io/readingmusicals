@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="description" content="Your one-stop resource for everything from audition prep to performance day">
+        <meta name="keywords" content="HTML,CSS,XML,JavaScript">
+        <meta name="author" content="Web Lion, LLC">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Reading Elementary Theater presents Newsies Jr.</title>
+        <link rel="icon" type="image/x-icon" href="/imgs/favicon.jpg">
+
+        <!-- CSS only -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous"> 
+
+        <!-- FontAwesome -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.1.1/css/all.css" integrity="sha384-O8whS3fhG2OnA5Kas0Y9l3cfpmYjapjI0E4theH4iuMD+pLhbf6JI0jIMfYcK3yZ" crossorigin="anonymous">
+
+        <!-- Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;1,700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css" />
+        
+        <!-- JavaScript Bundle with Popper -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" crossorigin="anonymous"></script>
+
+        <!-- Compressed jQuery -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.1/jquery.min.js" integrity="sha512-aVKKRRi/Q/YV+4mjoKBsE4x3H+BkegoM/em46NNlCqNTmUYADjBbeNefNxYV7giUp0VxICtqdrbqU7iVaeZNXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <style>
+            /* Hide role audio section since auditions are over */
+            div.audition-music {
+                display: none;
+            }
+            /* Switch above to 'block' to display audio section */
+
+body a {
+color: darkred;
+}
+
+            nav {
+                z-index: 99;
+            }
+
+            .averia {
+                font-family: 'Averia Serif Libre', cursive;
+            }
+
+            .bg-custom {
+                --bs-bg-opacity: 1;
+                background-color: darkred !important;
+            }
+
+            .fixed {
+                position: fixed;
+                width: 100vw;
+                top: 0;
+                left: 0;
+            }
+
+            #hero {
+                width: 100vw;
+                height: 100vh;
+                background: url('/imgs/bb-background.jpg');
+                background-size: cover;
+                background-position: center center;
+                background-repeat: no-repeat;
+            }
+
+            .op-0 {
+                opacity: 0;
+                display: block;
+                width: 100%;
+            }
+
+            .all-center {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%,-50%);
+            }
+
+            .h-center {
+                text-align: center;
+            }
+
+            .d-block {
+                display: block;
+            }
+
+            .upcase {
+                text-transform: uppercase;
+                font-weight: bold;
+            }
+
+            .norm {
+                text-transform: none;
+                font-weight: 400;
+            }
+
+            .flex-1 {
+                flex: 0 0 100%;
+            }
+
+            .flex-4 {
+                width: calc(33.3% - 16px);
+                padding: 16px;
+                border: 1px solid #c0c0c0;
+                margin: 8px;
+            }
+
+            .flex-4.center * {
+                text-align: center !important;
+            }
+
+            .flex-4 .desc {
+                min-height: 55px;
+            }
+
+            .text-large {
+                font-size: 1.8rem;
+                line-height: 1.8rem;
+            }
+
+            .text-medium {
+                font-size: 1.4rem;
+                line-height: 1.4rem;
+            }
+
+            .text-small {
+                font-size: 0.8rem;
+                line-height: 0.8rem;
+            }
+
+            .red {
+                font-family: 'Averia Serif Libre', cursive;
+                background: darkred;
+                padding: 8px 42px 8px 12px;
+                color: white;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .red:after {
+                content: "";
+                position:absolute;
+                top: 50%;
+                right: -1rem;
+                width: 0;
+                height: 0;
+                transform: translateY(-50%);
+                border-top: 3rem solid transparent;
+                border-bottom: 3rem solid transparent; 
+                border-right: 3rem solid white;
+            }
+
+            .btn-flex__container {
+                display: flex;
+                gap: 12px;
+            }
+
+            .btn-flex__container .btn {
+                flex: 1 1 100%;
+            }
+
+            .btn-primary {
+                --bs-btn-color: #fff;
+                --bs-btn-bg: #8b0000;
+                --bs-btn-border-color: darkred;
+                --bs-btn-hover-color: #fff;
+                --bs-btn-hover-bg: #ac0000;
+                --bs-btn-hover-border-color: #ac0000;
+                --bs-btn-focus-shadow-rgb: 49,132,253;
+                --bs-btn-active-color: #fff;
+                --bs-btn-active-bg: #ac0000;
+                --bs-btn-active-border-color: #ac0000;
+                --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+                --bs-btn-disabled-color: #fff;
+                --bs-btn-disabled-bg: darkred;
+                --bs-btn-disabled-border-color: darkred;
+            }
+
+
+            .italic {
+                font-style: italic;
+            }
+
+            .fa {
+                width: 60px;
+                display: block;
+                text-align: center;
+                color: darkred;
+                font:normal 45px 'FontAwesome';
+                line-height:60px;
+                text-rendering: auto;
+                -webkit-font-smoothing: antialiased;
+            }
+            .fa-angle-double-down:before {content: "\f107";}
+
+            .bounce {
+                position: absolute;
+                bottom: 30px;
+                left: 50% ;
+                width: 60px;
+                height: 60px ;
+                margin-left:-30px;
+                border: 2px solid darkred;
+                -webkit-border-radius:50%;
+                -moz-border-radius:50%;
+                -ms-border-radius:50%;
+                border-radius:50%;
+                animation: bounce 2s infinite;
+                -webkit-animation: bounce 2s infinite;
+                -moz-animation: bounce 2s infinite;
+                -o-animation: bounce 2s infinite;
+            }
+
+            .full {
+                flex: 0 0 100%;
+                margin-bottom: 30px;
+            }
+
+            section:last-of-type {
+                margin-bottom: 90px;
+            }
+
+            /* temporary mods */
+            #cast-roles audio {
+                /*display: none !important;*/
+            }
+
+            .flex-4 hr {
+                display: none !important;
+            }
+
+            #cast-roles .flex-4 .audio-label {
+                /* display: none !important;*/
+            }
+
+            /* Video embeds */
+            .video-wrapper {
+                position: relative;
+                padding-bottom: 56.25%; /* 16:9 */
+                width: 100%;
+                height: 0;
+            }
+
+            .video-wrapper iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            div.flex-column {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+
+            /* end temporary mods */
+            
+            @-webkit-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-webkit-transform: translateY(0);}	
+                40% {-webkit-transform: translateY(-30px);}
+                60% {-webkit-transform: translateY(-15px);}
+            }
+            
+            @-moz-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-moz-transform: translateY(0);}
+                40% {-moz-transform: translateY(-30px);}
+                60% {-moz-transform: translateY(-15px);}
+            }
+            
+            @-o-keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {-o-transform: translateY(0);}
+                40% {-o-transform: translateY(-30px);}
+                60% {-o-transform: translateY(-15px);}
+            }
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+                40% {transform: translateY(-30px);}
+                60% {transform: translateY(-15px);}
+            }
+
+            @media only screen and (max-width: 1199px) {
+                .flex-4 {
+                    width: calc(50% - 16px);
+                }   
+            }
+
+            @media only screen and (max-width: 767px) {
+                .flex-4 {
+                    width: 100%;
+                    padding: 18px 0;
+                    border: none;
+                    border-bottom: 1px solid #BF2230;
+                }
+                
+                .red {
+                    font-size: 1.3rem;
+                    line-height: 1.3rem;
+                }
+
+                .btn-flex__container {
+                    display: flex;
+                    flex-wrap: wrap;
+                    flex-direction: column;
+                    gap: 8px;
+                }
+            }
+        </style>
+
+        <!-- Google tag (gtag.js) | G4 analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-6463EYSCQ9"></script>
+        <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-6463EYSCQ9');
+        </script>
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-custom fixed">
+            <div class="container-fluid">
+                <a class="navbar-brand averia italic" href="/">Reading Musicals</a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-center" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-3 mb-2 mb-lg-0">
+
+                        <!-- 
+                        <li class="nav-item">
+                            <a class="nav-link" href="#auditions">Auditions</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#next-steps">Next Steps</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/#tickets">Tickets</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#cast">Cast Notes</a>
+                        </li>
+                    -->
+                        <!-- 
+                            <li class="nav-item">
+                                <a class="nav-link" href="#roles">Roles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#important-dates">Important Dates</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#rtracks">Rehearsal Tracks</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#choreography">Choreography</a>
+                            </li>
+                        -->
+                        <!-- 
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="#hair-makeup">Hair &amp; Makeup</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#volunteer">Volunteer</a>
+                            </li>
+                        -->
+                    </ul>
+                </div>
+            </div>
+        </nav>    
+        <!-- 
+
+            <section id="hero" class="h-center pt-5 pb-5">
+                <img src="/imgs/BATB_JR_Logo.png" width="30%" style="max-width: 700px;" class="all-center m-auto d-block pt-3 mb-5">
+                <div class="scroll-down">
+                    <a href="#tickets" style="text-decoration:none;">
+                        <div class="bounce">
+                            <i class="fa fa-angle-double-down"></i>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        -->
+        <div class="container">
+            <section id="playbill-links">
+                <a id="playbills" class="pb-5 op-0">Playbills</a>
+                <h2 class="flex-1 upcase mt-5 mb-5"><span class="text-large red italic">Playbills</span></h2>
+                <p>Click a link below to download the playbill for that cast:</p>
+                
+                <p><a class="btn btn-dark" href="/docs/playbills/Beauty-and-the-Beast-Village-WEB.pdf" title="Beauty and the Beast Jr | Village Cast (MW Rehearsals) Playbill" target="_blank">Village Cast Playbill</a></p>
+                <p><a class="btn btn-dark" href="/docs/playbills/Beauty-and-the-Beast-Castle-WEB.pdf" title="Beauty and the Beast Jr | Castle Cast (TTH Rehearsals) Playbill" target="_blank">Castle Cast Playbill</a></p>
+                <p><img src="/imgs/batb-jr-playbill.jpg" style="width: 100%; max-width: 800px; height: auto;" alt="Download Playbills"></p>
+            </section>
+        </div>
+        <footer style="padding: 20px 0; text-align: center; background-color: #BF2230;">
+            <small style="color: white;">&copy;2024 | <a href="https://weblion.io" style="color: white;">Web Lion, LLC</a></small>
+        </footer>
+
+        <script>
+            const navLinks = document.querySelectorAll('.nav-item')
+            const menuToggle = document.getElementById('navbarSupportedContent')
+            navLinks.forEach((l) => {
+                l.addEventListener('click', () => { menuToggle.classList.remove('show') })
+            })
+        </script>
+    </body>
+</html>
